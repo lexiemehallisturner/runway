@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Runway — BOS Points Deals</title>
+  <style>
+    :root { --ink:#182433; --muted:#667488; --paper:#f7f9fb; --card:#fff; --line:#e6ebf0; --navy:#0e2a47; --blue:#1769e0; --sky:#eaf3ff; --mint:#e6f7f1; --green:#087b61; --amber:#fff4d9; --orange:#a55a00; --shadow:0 12px 36px rgba(22,43,68,.08); }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); font:15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--paper); }
+    header { background:var(--navy); color:white; padding:22px max(24px, calc((100vw - 1180px)/2)); display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-size:22px; font-weight:780; letter-spacing:-.6px; } .brand span { color:#79bcff; } .updated { color:#bfd1e7; font-size:13px; }
+    main { max-width:1180px; margin:0 auto; padding:32px 24px 56px; } .hero { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:24px; } h1 { margin:0; font-size:32px; letter-spacing:-1.1px; line-height:1.1; } .hero p { color:var(--muted); margin:8px 0 0; }
+    button { border:0; border-radius:9px; padding:10px 14px; font:inherit; font-weight:650; cursor:pointer; } .primary { background:var(--blue); color:white; } .secondary { background:white; border:1px solid var(--line); color:var(--ink); } .booking-link { display:inline-block; margin-top:7px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:white; color:var(--ink); font-size:12px; font-weight:650; text-decoration:none; }
+    .overview { display:grid; grid-template-columns:1.28fr .72fr; gap:18px; margin-bottom:18px; } .panel { background:var(--card); border:1px solid var(--line); box-shadow:0 2px 8px rgba(15,30,47,.025); border-radius:14px; padding:20px; }
+    .panel h2 { margin:0 0 4px; font-size:16px; letter-spacing:-.25px; } .sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+    .balances { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } .balance { background:#fbfcfe; border:1px solid var(--line); border-radius:10px; padding:14px; } .balance label { color:var(--muted); font-weight:600; font-size:12px; display:block; } .balance strong { font-size:24px; letter-spacing:-.8px; display:block; margin:3px 0; } .balance small { color:var(--green); font-weight:650; }
+    .alert { background:linear-gradient(145deg,#eaf4ff,#f4f9ff); border:1px solid #d1e6ff; border-radius:11px; padding:15px; } .alert h3 { margin:0 0 4px; font-size:15px; } .alert p { margin:0 0 12px; color:#39516d; font-size:13px; }
+    .radar { margin-bottom:24px; } .radar-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; } .bonus-card { border:1px solid #f1d99f; border-radius:10px; background:#fffdf8; padding:14px; } .bonus-card b { font-size:15px; } .bonus-card p { color:var(--muted); margin:4px 0 9px; font-size:13px; } .bonus-card a { color:var(--blue); font-size:12px; font-weight:700; text-decoration:none; } .scan-status { color:var(--green); font-size:12px; font-weight:700; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin:25px 0 14px; } .chip { background:white; border:1px solid var(--line); color:#506074; padding:8px 12px; font-size:13px; } .chip.active { background:var(--navy); border-color:var(--navy); color:white; }
+    .section-head { display:flex; justify-content:space-between; align-items:center; gap:18px; margin:0 0 12px; } .section-head h2 { margin:0; font-size:19px; letter-spacing:-.45px; } .result-count { color:var(--muted); font-size:13px; }
+    .deals { display:grid; gap:12px; } .deal { position:relative; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:18px 20px; display:grid; grid-template-columns:1.25fr 1fr auto; gap:20px; align-items:center; } .deal.featured { border-color:#9bc7fb; box-shadow:var(--shadow); }
+    .route { font-size:18px; font-weight:760; letter-spacing:-.35px; } .route small { color:var(--muted); font-size:13px; font-weight:500; display:block; margin-top:3px; } .timing { margin-top:9px; color:#42546a; font-size:12px; font-weight:600; } .timing strong { color:var(--ink); } .date-options { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; } .date-option { color:#23558c; background:var(--sky); border-radius:5px; padding:3px 6px; font-size:11px; } .fare { font-size:18px; font-weight:760; } .fare small { color:var(--muted); font-size:12px; font-weight:500; display:block; margin-top:2px; }
+    .tag { display:inline-block; margin-bottom:7px; padding:4px 8px; border-radius:99px; font-size:11px; font-weight:760; text-transform:uppercase; letter-spacing:.45px; background:var(--mint); color:var(--green); } .tag.bonus { background:var(--amber); color:var(--orange); } .bookable { text-align:right; min-width:135px; } .bookable b { display:block; color:var(--green); font-size:14px; } .bookable span { color:var(--muted); font-size:12px; } .deal button { margin-top:7px; padding:8px 10px; font-size:12px; }
+    .notice { margin-top:18px; color:var(--muted); font-size:12px; } dialog { border:0; border-radius:16px; padding:0; width:min(540px,calc(100vw - 32px)); box-shadow:0 28px 80px rgba(10,25,42,.28); } dialog::backdrop { background:rgba(12,27,43,.45); } .modal { padding:24px; } .modal h2 { margin:0; } .field { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; } .field label { color:var(--muted); font-size:13px; font-weight:650; } input { width:100%; margin-top:5px; padding:10px; border:1px solid #cbd6e1; border-radius:8px; font:inherit; } .modal-actions { display:flex; justify-content:flex-end; gap:9px; }
+    @media (max-width:760px) { header { padding:16px 20px; } main { padding:24px 16px; } .hero,.section-head { align-items:flex-start; flex-direction:column; } .overview { grid-template-columns:1fr; } .balances { grid-template-columns:1fr; } .deal { grid-template-columns:1fr; gap:10px; } .bookable { text-align:left; } }
+  </style>
+</head>
+<body>
+  <header><div class="brand">run<span>way</span></div><div class="updated" id="updated">Deal scan · July 29, 2026</div></header>
+  <main>
+    <section class="hero"><div><h1>Points flights from Boston, worth taking.</h1><p>Daily award-deal scan across your points—and the transfer bonuses that make them better.</p></div><button class="secondary" onclick="openBalances()">Edit balances</button></section>
+    <section class="overview">
+      <div class="panel"><h2>Your bookable points</h2><p class="sub">Balances are stored privately in this browser.</p><div class="balances">
+        <div class="balance"><label>Amex Membership Rewards</label><strong id="amex">82,000</strong><small>Virgin +30% active</small></div>
+        <div class="balance"><label>Capital One Miles</label><strong id="capital">54,000</strong><small>Ready to transfer</small></div>
+        <div class="balance"><label>American AAdvantage</label><strong id="aa">31,500</strong><small>Ready to book</small></div>
+      </div></div>
+      <div class="alert"><h3>Transfer bonus: Amex → Virgin Atlantic</h3><p>Get 30% more Virgin Points through Jul 31. A 39k-point award needs just 30k Amex points.</p><button class="primary" onclick="filterDeals('bonus')">See bonus-powered deals</button></div>
+    </section>
+    <section class="panel radar"><div class="section-head"><div><h2>Transfer bonus radar</h2><p class="sub" id="scanStatus">Configured for all Amex and Capital One airline partners. Live daily scanning is the next deployment step.</p></div><button class="secondary" onclick="refreshRadar()">Refresh display</button></div><div class="radar-grid" id="radar"></div></section>
+    <div class="filters"><button class="chip active" data-filter="all">All deals</button><button class="chip" data-filter="domestic">Domestic</button><button class="chip" data-filter="international">International</button><button class="chip" data-filter="bonus">Transfer bonus</button><button class="chip" data-filter="bookable">Bookable now</button></div>
+    <div class="section-head"><h2>Today’s best options</h2><span class="result-count" id="count"></span></div>
+    <section class="deals" id="deals"></section>
+    <p class="notice">Award availability and transfer offers can change quickly. Confirm the seat is available before transferring points; point transfers are usually irreversible.</p>
+  </main>
+  <dialog id="balanceDialog"><form class="modal" method="dialog" onsubmit="saveBalances(event)"><h2>Update your points</h2><p class="sub">Use the balances you see in each loyalty account. We’ll recalculate what’s bookable.</p><div class="field"><label>Amex Membership Rewards<input id="amexInput" type="number" min="0" /></label><label>Capital One Miles<input id="capitalInput" type="number" min="0" /></label><label>American AAdvantage<input id="aaInput" type="number" min="0" /></label></div><div class="modal-actions"><button class="secondary" type="button" onclick="document.getElementById('balanceDialog').close()">Cancel</button><button class="primary" value="default">Save balances</button></div></form></dialog>
+  <script>
+    const defaultBalances={amex:82000,capital:54000,aa:31500};
+    let balances=JSON.parse(localStorage.getItem('runwayBalances')||'null')||defaultBalances, active='all';
+    const bonuses=[
+      {bank:'Amex Membership Rewards',partner:'Virgin Atlantic Flying Club',bonus:30,ratio:'1 : 1.30',ends:'Jul 31, 2026',source:'https://www.nerdwallet.com/travel/learn/credit-card-transfer-bonuses'},
+      {bank:'Capital One Miles',partner:'EVA Air Infinity MileageLands',bonus:30,ratio:'1 : 1.30',ends:'Jul 31, 2026',source:'https://www.nerdwallet.com/travel/learn/credit-card-transfer-bonuses'}
+    ];
+    const deals=[
+      {kind:'international',route:'BOS → London',detail:'Virgin Atlantic · Upper Class',program:'Virgin Atlantic Flying Club',points:39000,fees:'+$250 taxes & fees',from:'amex',required:30000,bonus:true,tag:'30% Amex bonus',dates:['Sep 9','Sep 12','Oct 6','Oct 15'],bookBy:'Jul 31 · transfer bonus ends',url:'https://flights.virginatlantic.com/en-us/points-flight-deals'},
+      {kind:'international',route:'BOS → Paris',detail:'Air France · Economy',program:'Flying Blue',points:20000,fees:'+$98 taxes & fees',from:'capital',required:20000,tag:'Great value',dates:['Mar 10','Mar 14','Apr 14','May 3'],bookBy:'No promotion deadline',url:'https://wwws.airfrance.us/'},
+      {kind:'domestic',route:'BOS → Chicago',detail:'American Airlines · Main Cabin',program:'AAdvantage',points:9500,fees:'+$5.60 taxes',from:'aa',required:9500,tag:'Low miles',dates:['Aug 11','Aug 12','Aug 18','Sep 9'],bookBy:'No promotion deadline',url:'https://www.aa.com/booking/find-flights'},
+      {kind:'international',route:'BOS → Tokyo',detail:'Japan Airlines · Business',program:'AAdvantage',points:60000,fees:'+$5.60 taxes',from:'aa',required:60000,tag:'Partner award',dates:['Nov 4','Nov 8','Jan 12'],bookBy:'No promotion deadline',url:'https://www.aa.com/booking/find-flights'},
+      {kind:'domestic',route:'BOS → Miami',detail:'American Airlines · Main Cabin',program:'AAdvantage',points:7500,fees:'+$5.60 taxes',from:'aa',required:7500,tag:'Weekend escape',dates:['Aug 22','Aug 25','Sep 12','Oct 3'],bookBy:'No promotion deadline',url:'https://www.aa.com/booking/find-flights'},
+      {kind:'international',route:'BOS → Lisbon',detail:'TAP Air Portugal · Economy',program:'Capital One → TAP',points:35000,fees:'+$61 taxes & fees',from:'capital',required:35000,tag:'Nonstop route',dates:['Oct 7','Oct 16','Nov 4','Nov 13'],bookBy:'No promotion deadline',url:'https://www.flytap.com/en-us/book'}
+    ];
+    const fmt=n=>new Intl.NumberFormat('en-US').format(n);
+    function render(){
+      for(const k of Object.keys(balances))document.getElementById(k).textContent=fmt(balances[k]);
+      const visible=deals.filter(d=>active==='all'||active===d.kind||(active==='bonus'&&d.bonus)||(active==='bookable'&&balances[d.from]>=d.required));
+      document.getElementById('count').textContent=`${visible.length} deal${visible.length===1?'':'s'} found`;
+      document.getElementById('radar').innerHTML=bonuses.map(b=>`<div class="bonus-card"><span class="tag bonus">+${b.bonus}% active</span><b>${b.bank} → ${b.partner}</b><p>Effective ratio: <strong>${b.ratio}</strong> · Ends ${b.ends}</p><a href="${b.source}" target="_blank" rel="noreferrer">View offer source ↗</a></div>`).join('');
+      document.getElementById('deals').innerHTML=visible.map(d=>{const yes=balances[d.from]>=d.required; const available=balances[d.from]; return `<article class="deal ${d.bonus?'featured':''}"><div><span class="tag ${d.bonus?'bonus':''}">${d.tag}</span><div class="route">${d.route}<small>${d.detail}</small></div><div class="timing"><strong>Available dates</strong><div class="date-options">${d.dates.map(date=>`<span class="date-option">${date}</span>`).join('')}</div><strong>Book by:</strong> ${d.bookBy}</div></div><div><div class="fare">${fmt(d.points)} points <small>${d.program} · ${d.fees}</small></div></div><div class="bookable"><b>${yes?'✓ Bookable now':'Needs '+fmt(d.required-available)+' more'}</b><span>${yes?fmt(available)+' available':fmt(available)+' available'}</span><br><a class="booking-link" href="${d.url}" target="_blank" rel="noreferrer">Check availability ↗</a></div></article>`;}).join('');
+    }
+    function filterDeals(filter){active=filter;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));render();}
+    document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>filterDeals(b.dataset.filter));
+    function openBalances(){for(const k of Object.keys(balances))document.getElementById(k+'Input').value=balances[k];document.getElementById('balanceDialog').showModal();}
+    function saveBalances(e){e.preventDefault();for(const k of Object.keys(balances))balances[k]=Math.max(0,Number(document.getElementById(k+'Input').value)||0);localStorage.setItem('runwayBalances',JSON.stringify(balances));document.getElementById('balanceDialog').close();render();}
+    function refreshRadar(){document.getElementById('scanStatus').innerHTML='<span class="scan-status">Display refreshed</span> · Live scans will update this list automatically once the app is deployed.';}
+    render();
+  </script>
+</body>
+</html>
